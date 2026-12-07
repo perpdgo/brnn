@@ -44,3 +44,30 @@ Useful references:
 
  - [link1](https://yiqingxu.org/public/BigSurError.pdf).
  - [link2](http://thecoatlessprofessor.com/programming/rcpp-rcpparmadillo-and-os-x-mavericks-lgfortran-and-lquadmath-error/).
+
+#### Installing using binaries
+
+Installation from GitHub directly requires that the user has the 
+required compilers installed. If direct installation from GitHub 
+fails because you lack such compilers, 
+you can install the package from the binary files
+
+**First**, download OS specific pre-compiled files from [here](https://github.com/perpdgo/brnn/releases/tag/latest).
+
+**Second**, use the binary option in `install.packages()`. 
+
+For Windows:
+
+```r 
+ install.packages("path/to/brnn-windows.zip", repos = NULL, type = "binary")
+```
+
+For macOs:
+
+```r 
+ install.packages("path/to/brnn-macos.tgz", repos = NULL, type = "binary")
+```
+
+Please note that the development version is under active development 
+and may contain experimental features or changes that are not 
+backward compatible with previous releases.
