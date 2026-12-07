@@ -59,13 +59,13 @@ jobs:
       - name: Build binary package
         shell: bash
         run: |
-          R CMD INSTALL --build GPTL_*.tar.gz
+          R CMD INSTALL --build brnn_*.tar.gz
 
       # Keep downloadable workflow artifacts
       - name: Upload binary package
         uses: actions/upload-artifact@v4
         with:
-          name: GPTL-binary-${{ matrix.os }}
+          name: brnn-binary-${{ matrix.os }}
           path: |
             *.zip
             *.tgz
@@ -86,7 +86,7 @@ jobs:
       - name: Download Windows binaries
         uses: actions/download-artifact@v4
         with:
-          name: GPTL-binary-windows-latest
+          name: brnn-binary-windows-latest
           path: release
 
       - name: Rename Windows binary
@@ -95,12 +95,12 @@ jobs:
           cd release
           file=$(find . -maxdepth 1 -name '*.zip' -print -quit)
           test -n "$file"
-          mv "$file" GPTL-windows.zip
+          mv "$file" brnn-windows.zip
 
       - name: Download macOS binaries
         uses: actions/download-artifact@v4
         with:
-          name: GPTL-binary-macos-latest
+          name: brnn-binary-macos-latest
           path: release
 
       - name: Rename macOS binary
@@ -109,18 +109,18 @@ jobs:
           cd release
           file=$(find . -maxdepth 1 -name '*.tgz' -print -quit)
           test -n "$file"
-          mv "$file" GPTL-macos.tgz
+          mv "$file" brnn-macos.tgz
 
       - name: Update latest release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: GPTL Latest Stable Build
+          name: brnn Latest Stable Build
           prerelease: false
           make_latest: true
           files: |
-            release/GPTL-windows.zip
-            release/GPTL-macos.tgz
+            release/brnn-windows.zip
+            release/brnn-macos.tgz
           overwrite_files: true
           fail_on_unmatched_files: true
         env:
